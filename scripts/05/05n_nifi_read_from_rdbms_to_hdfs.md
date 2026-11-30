@@ -47,7 +47,7 @@ then we need to configure NiFi using Web GUI on port 8999/nifi:
 > you can skip all those steps, when loading xml file scripts/05/MySqlToHive_NifiTemplate.xml via the following icon<br>
 > (and only change the database, password and user in the properties of the `QueryDatabaseTable` subprocess)
 
-![upload existing templatge](images/image-201.png)
+![upload existing template](images/image-201.png)
 
 Otherwise continue with the step-by-step guide...
 
