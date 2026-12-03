@@ -50,12 +50,13 @@ CREATE EXTERNAL TABLE IF NOT EXISTS adresses(
     LOCATION '/user/hduser/hive_external/adr';
 
 CREATE EXTERNAL TABLE IF NOT EXISTS sales(
-    cust_id INT,Product_ID STRING,Category STRING,SubCategory STRING,ProductName STRING,Sales DOUBLE,Quantity DOUBLE,Discount  DOUBLE,Profit DOUBLE)
+    Product_ID INT, EAN STRING,ItemGroup STRING,Supplier STRING, Price DOUBLE,Pieces DOUBLE,Colour  STRING)
     COMMENT 'Sales'
     ROW FORMAT DELIMITED
     FIELDS TERMINATED BY ';'
     STORED AS TEXTFILE
-    LOCATION '/user/hduser/hive_external/sales';
+    LOCATION '/user/hduser/hive_external/sales'
+    TBLPROPERTIES('skip.header.line.count'='1');
 ```
 
 and now we generate identical INTERNAL tables with identical content (under /user/hive/warehouse)
@@ -64,7 +65,7 @@ CREATE TABLE IF NOT EXISTS adresses_internal(
     cust_id INT, first_name STRING,last_name STRING,company_name STRING,address STRING,city STRING,county STRING,state STRING,zip STRING,phone1 STRING,phone2 STRING,email STRING,web STRING)
     COMMENT 'Adresses managed as internal table';
 CREATE TABLE IF NOT EXISTS sales_internal(
-    cust_id INT,Product_ID STRING,Category STRING,SubCategory STRING,ProductName STRING,Sales DOUBLE,Quantity DOUBLE,Discount  DOUBLE,Profit DOUBLE)
+    Product_ID INT, EAN STRING,ItemGroup STRING,Supplier STRING, Price DOUBLE,Pieces DOUBLE,Colour  STRING)
     COMMENT 'Sales managed as internal table';
 
 INSERT OVERWRITE TABLE adresses_internal SELECT * FROM adresses;
