@@ -26,13 +26,25 @@ We use python scripts, which is the easiest way to use spark
 
 the proper user `<swdXX|itmXX>`, e.g. swd01 or itm01, is extracted from the machine's hostname.
 
-first fill some test data into MySQL source table `studentsMySQL` (IMPORTANT: only necessary, when not yet done with Nifi task):
+first create table and fill some test data into MySQL source table `studentsMySQL` (IMPORTANT: only necessary, when not yet done with Nifi task):
 
 ```bash
 export MYSQL_USER=$(echo ${HOSTNAME//bigdata})
 export MYSQL_PASSWD=$MYSQL_USER
 export DATABASE_NAME=$MYSQL_USER
-mysql --ssl=FALSE -u $MYSQLUSER -D $DATABASE_NAME  -h datanode1 -P 13306 --password=$MYSQL_PASSWD < ~/BigData/scripts/05/insertstudentsMySQL.sql
+# create the table
+mysql --ssl=FALSE -u $MYSQL_USER -D $DATABASE_NAME  -h datanode1 -P 13306 --password=$MYSQL_PASSWD <<!
+CREATE TABLE IF NOT EXISTS studentsMySQL (
+    id INT PRIMARY KEY,
+    first_name VARCHAR(80) NOT NULL,
+    last_name VARCHAR(80) NOT NULL,
+    entry_date VARCHAR(20) NOT NULL,
+    course VARCHAR(80) NOT NULL
+);
+show tables;
+!
+# fill some testdata into table
+mysql --ssl=FALSE -u $MYSQL_USER -D $DATABASE_NAME  -h datanode1 -P 13306 --password=$MYSQL_PASSWD < ~/BigData/scripts/05/insertstudentsMySQL.sql
 ```
 
 and then call the python task to read the data from RDBMS to HDFS
