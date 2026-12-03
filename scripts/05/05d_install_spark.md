@@ -6,8 +6,12 @@ Spark can also be used to read data from RDBMS systems, so we use it as replacem
 ```bash
 sudo -s
 cd /usr/local
-export SPARK_VERSION=4.2.0
-wget https://archive.apache.org/dist/spark/spark-${SPARK_VERSION}/spark-${SPARK_VERSION}-bin-hadoop3.tgz
+export SPARK_VERSION=4.2.1
+# under dlcdn.apache.org only the most recent version is available, but the problem with the archive.apache.org is, that the download rate from there is so very slow
+wget https://dlcdn.apache.org/spark/spark-${SPARK_VERSION}/spark-${SPARK_VERSION}-bin-hadoop3.tgz
+#wget https://archive.apache.org/dist/spark/spark-${SPARK_VERSION}/spark-${SPARK_VERSION}-bin-hadoop3.tgz
+#optionally download from datanode1:
+scp hduser@datanode1:/usr/local/spark-${SPARK_VERSION}bin-hadoop3.tgz .
 tar -xzf spark-${SPARK_VERSION}-bin-hadoop3.tgz
 ln -s spark-${SPARK_VERSION}-bin-hadoop3 spark
 rm spark-${SPARK_VERSION}-bin-hadoop3.tgz # to save space
