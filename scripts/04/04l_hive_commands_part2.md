@@ -80,9 +80,11 @@ select s.Product_ID, sum(s.price*s.pieces) as summe from sales_internal s group 
 ```
 
 if the following command ends with an exception (and the exception also happens when using the internal tables instead of the external ones),
-then you need to check if in hive-site.xml the property hive.auto.convert.join is set to false - then it should work
+then you need to check if in hive-site.xml the property hive.auto.convert.join is set to false - then it should work<br>
+(the join itself is strange to join cust_id with product_id, but just to see, that join works and records get returned)
 ```sql
-select a.company_name, sum(s.price*s.pieces) as summe from sales s inner join adresses a on s.supplier = a.company_name group by a.company_name order by summe asc;
+select a.company_name, a.cust_id, sum(s.price*s.pieces) as summe from sales s inner join adresses a on s.product_id = a.cust_id
+group by a.company_name, a.cust_id order by summe asc;
 ```
 
 WordCount (INPATH is the path inside of HDFS)
