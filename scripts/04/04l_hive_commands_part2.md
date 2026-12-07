@@ -75,14 +75,14 @@ INSERT OVERWRITE TABLE sales_internal SELECT * FROM sales;
 finally we do some joins and run the word-count task in HiveQL (similar to what we did in Java MapReduce implementation)
 ```sql
 -- the simpliest join only involves 1 table (no matter, if external or internal)
-select s.cust_id, sum(s.sales) as summe from sales s group by cust_id limit 20;
-select s.cust_id, sum(s.sales) as summe from sales_internal s group by cust_id limit 20;
+select s.Product_ID, sum(s.price*s.pieces) as summe from sales s group by Product_ID limit 20;
+select s.Product_ID, sum(s.price*s.pieces) as summe from sales_internal s group by Product_ID limit 20;
 ```
 
 if the following command ends with an exception (and the exception also happens when using the internal tables instead of the external ones),
 then you need to check if in hive-site.xml the property hive.auto.convert.join is set to false - then it should work
 ```sql
-select a.last_name, sum(s.sales) as summe from sales s inner join adresses a on s.cust_id = a.cust_id group by a.last_name order by summe asc;
+select a.company_name, sum(s.price*s.pieces) as summe from sales s inner join adresses a on s.supplier = a.company_name group by a.company_name order by summe asc;
 ```
 
 WordCount (INPATH is the path inside of HDFS)

@@ -226,7 +226,7 @@ beeline --verbose -u jdbc:hive2://localhost:10000 scott tiger
    GROUP BY temp.word
    ORDER BY temp.word;
    -- this however works, it does not need so much memory
-   select s.cust_id, sum(s.sales) as summe from sales s group by cust_id limit 20;
+   select s.Product_ID, sum(s.price*s.pieces) as summe from sales s group by Product_ID limit 20;
 ```
 
 The output of the hive commands should look similar to the one shown below:
