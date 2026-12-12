@@ -48,9 +48,10 @@ cd $HBASE_HOME/conf
 export SSH_PORT=22
 ```
 
-Set JAVA_HOME correctly in file `$HBASE_HOME/conf/hbase-env.sh`, e.g.:
+Set HADOOP_HOME and JAVA_HOME correctly in file `$HBASE_HOME/conf/hbase-env.sh`, e.g.:
 
 ```bash
+echo "export HADOOP_HOME=/usr/local/hadoop" >>${HBASE_HOME}/conf/hbase-env.sh
 echo "export JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-$(dpkg --print-architecture)" >>${HBASE_HOME}/conf/hbase-env.sh
 ```
 
@@ -169,9 +170,11 @@ a) `/usr/local/hadoop/libexec/hadoop-functions.sh: line 2369: HADOOP_ORG.APACHE.
 
 Solution: Set the following in hbase-env.sh: `export HBASE_DISABLE_HADOOP_CLASSPATH_LOOKUP="true"`
 
-b) Error with ssh:
+b) Error, that HADOOP_HOME was not found:
+> namenode: Specify a compatible Hadoop installation via HADOOP_HOME, or use the HBase assembly variant
+> namenode: that includes Hadoop.
 
-Solution in hbase-env.sh: `export HBASE_SSH_OPTS="-p 22 -l hduser"`
+Solution in hbase-env.sh: `export HADOOP_HOME=/usr/local/hadoop`
 
 c) Error as follows: `HADOOP_ORG.APACHE.HADOOP.HBASE.UTIL.GETJAVAPROPERTY_USER: invalid variable name`
 
