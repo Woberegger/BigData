@@ -233,7 +233,7 @@ If there is a message that `namenode is in save mode`, then exit save mode as de
 hdfs dfsadmin -safemode leave
 ```
 
-4) Check status in web browser [MasterStatus](http://<namenodeIP>:16010/master-status)
+4) Check status in web browser [http://\<namenodeIP>\:16010/master-status](http://<namenodeIP>:16010/master-status)
 
 5) Open HBase Shell and create simple tables with data
 
