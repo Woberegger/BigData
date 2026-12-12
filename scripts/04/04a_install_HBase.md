@@ -254,21 +254,7 @@ Cheat sheet for HBase shell commands e.g. at [HBase Shell Commands Cheat Sheet](
 
 ## Additional Options
 
-a) Further examples, e.g., displaying, counting or trying to load data: See book pages 202-203, 207-209
-
-(Note: The numbering in the pdf is 14 higher than the page count in the book, so go to page 216 to view page 202)
-
-> Big Data in der Praxis mit Hadoop" BigDataInderPraxis_Auflage1.pdf
-
-To batch-load into the "peoples" table, please use the file `~/BigData/data/people.csv` and script 04d_HBase_import.md
-
-If you get an error while loading data like the following, please check with `netstat -an | grep 16020` whether the regionserver is not just listening on localhost
-
-Check entries in `/etc/hosts` and in file "regionservers" if you see an error like the following:
-
-> Connection refused: \<hostname\>:16020
-
-b) If you want to try multiple regionservers, you must install hbase on all and expand the following file with the other servers (and restart hbase services)
+a) If you want to try multiple regionservers, you must install hbase on all and expand the following file with the other servers (and restart hbase services)
 
 ```bash
 $HBASE_HOME/conf/regionservers
@@ -279,7 +265,3 @@ And on the respective nodes then execute the following
 ```bash
 $HBASE_HOME/bin/hbase-daemon.sh --config $HBASE_HOME/conf start regionserver
 ```
-
-c) Activate Hbase autostart in analogy to HDFS autostart - and stop it, when the VM shuts down (create systemctl script under `/etc/systemd/system`)
-
-See e.g. instructions at [Ubuntu Server Autostart](https://blog.hartinger.net/ubuntu-server-autostart-eines-commands-einrichten/)
