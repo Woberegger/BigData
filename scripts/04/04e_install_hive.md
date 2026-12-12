@@ -116,7 +116,7 @@ mv $HIVE_HOME/lib/log4j-slf4j-impl-2.24.3.jar $HIVE_HOME/lib/log4j-slf4j-impl-2.
 
 ## Test Hive
 
-generic check, if hive command works
+generic check, if hive command works (exit from `hive`/`beeline` with `<Ctrl>c` or better with `!quit`)
 ```bash
 hive
 ```
